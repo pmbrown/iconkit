@@ -3,19 +3,14 @@
 // ----------------------------------------------------------
 @use "config" as *;
 
-@if $enable-custom-icon-classes or $enable-default-icon-classes {
+@if $enable-default-icon-classes or $enable-custom-icon-classes {
   @if $enable-default-icon-tokens or $enable-custom-icon-tokens {}
   @else {
-    @include icons-version;
+    @include license;
   }
 }
 
-@if $enable-custom-icon-classes or $enable-default-icon-classes or $enable-default-icon-tokens or $enable-custom-icon-tokens {}
-@else {
-  @include icons-version;
-}
-
-:is(.ico, .ico-b, .ico-block, .ico-block-center, .ico-btn):before, .ico-a:after {
+:is(.#{$icon-prefix}, .#{$icon-prefix}-b, .#{$icon-prefix}-block, .#{$icon-prefix}-block-center):before, .#{$icon-prefix}-a:after {
   @include icon-mask;
 }
 
@@ -23,26 +18,22 @@
   @include icon-mask;
 }
 
-.ico-b:before {
-  margin-inline-end: var(--ico-me, 0.25em);
+.#{$icon-prefix}-b:before {
+  margin-inline-end: var(--#{$icon-prefix}-me, 0.25em);
 }
 
-.ico-a:after {
-  margin-inline-start: var(--ico-ms, 0.25em);
+.#{$icon-prefix}-a:after {
+  margin-inline-start: var(--#{$icon-prefix}-ms, 0.25em);
 }
 
-.ico-block:before, .ico-block-center:before {
-  --ico-va: initial;
+.#{$icon-prefix}-block:before, .#{$icon-prefix}-block-center:before {
+  --#{$icon-prefix}-va: initial;
   display: block;
-  margin-block-end: var(--ico-mb);
+  margin-block-end: var(--#{$icon-prefix}-mb);
 }
 
-.ico-block-center:before {
+.#{$icon-prefix}-block-center:before {
   margin-inline: auto;
-}
-
-.ico-btn {
-  --btn-px: 0.66em;
 }
 
 // ----------------------------------------------------------
@@ -51,12 +42,12 @@
 @if $enable-custom-icon-classes {
   @each $name, $value in $custom-icons {
     @if $enable-custom-icon-tokens {
-      .ico-#{$name} {
-        --svg: var(--ico-#{$name});
+      .#{$icon-prefix}-#{$name} {
+        --svg: var(--#{$icon-prefix}-#{$name});
       }
     }
     @else {
-      .ico-#{$name} {
+      .#{$icon-prefix}-#{$name} {
         --svg: #{$value};
       }
     }
@@ -64,122 +55,81 @@
 }
 
 @if $enable-default-icon-classes {
-  @if $enable-basic-icon-classes {
-    @each $name, $value in $basic-icons {
-      @if $enable-default-icon-tokens and $enable-basic-icon-tokens {
-        .ico-#{$name} {
-          --svg: var(--ico-#{$name});
-        }
+
+  @each $name, $value in $standard-icons {
+    @if $enable-default-icon-tokens {
+      .#{$icon-prefix}-#{$name} {
+        --svg: var(--#{$icon-prefix}-#{$name});
       }
-      @else {
-        .ico-#{$name} {
-          --svg: #{$value};
-        }
+    }
+    @else {
+      .#{$icon-prefix}-#{$name} {
+        --svg: #{$value};
+      }
+    }
+  }
+  
+  @each $name, $value in $scheme-icons {
+    @if $enable-default-icon-tokens {
+      .#{$icon-prefix}-#{$name} {
+        --svg: var(--#{$icon-prefix}-#{$name});
+      }
+    }
+    @else {
+      .#{$icon-prefix}-#{$name} {
+        --svg: #{$value};
       }
     }
   }
 
-  @if $enable-scheme-icon-classes {
-    @each $name, $value in $scheme-icons {
-      @if $enable-default-icon-tokens and $enable-scheme-icon-tokens {
-        .ico-#{$name} {
-          --svg: var(--ico-#{$name});
-        }
+  @each $name, $value in $caret-icons {
+    @if $enable-default-icon-tokens {
+      .#{$icon-prefix}-#{$name} {
+        --svg: var(--#{$icon-prefix}-#{$name});
       }
-      @else {
-        .ico-#{$name} {
-          --svg: #{$value};
-        }
+    }
+    @else {
+      .#{$icon-prefix}-#{$name} {
+        --svg: #{$value};
       }
     }
   }
 
-  @if $enable-extended-icon-classes {
-    @each $name, $value in $extended-icons {
-      @if $enable-default-icon-tokens and $enable-extended-icon-tokens {
-        .ico-#{$name} {
-          --svg: var(--ico-#{$name});
-        }
+  @each $name, $value in $box-icons {
+    @if $enable-default-icon-tokens {
+      .#{$icon-prefix}-#{$name} {
+        --svg: var(--#{$icon-prefix}-#{$name});
       }
-      @else {
-        .ico-#{$name} {
-          --svg: #{$value};
-        }
+    }
+    @else {
+      .#{$icon-prefix}-#{$name} {
+        --svg: #{$value};
       }
     }
   }
 
-  @if $enable-caret-icon-classes {
-    @each $name, $value in $caret-icons {
-      @if $enable-default-icon-tokens and $enable-caret-icon-tokens {
-        .ico-#{$name} {
-          --svg: var(--ico-#{$name});
-        }
+  @each $name, $value in $circle-icons {
+    @if $enable-default-icon-tokens {
+      .#{$icon-prefix}-#{$name} {
+        --svg: var(--#{$icon-prefix}-#{$name});
       }
-      @else {
-        .ico-#{$name} {
-          --svg: #{$value};
-        }
+    }
+    @else {
+      .#{$icon-prefix}-#{$name} {
+        --svg: #{$value};
       }
     }
   }
 
-  @if $enable-boxes-icon-classes {
-    @each $name, $value in $box-icons {
-      @if $enable-default-icon-tokens and $enable-boxes-icon-tokens {
-        .ico-#{$name} {
-          --svg: var(--ico-#{$name});
-        }
-      }
-      @else {
-        .ico-#{$name} {
-          --svg: #{$value};
-        }
+  @each $name, $value in $brand-icons {
+    @if $enable-default-icon-tokens {
+      .#{$icon-prefix}-#{$name} {
+        --svg: var(--#{$icon-prefix}-#{$name});
       }
     }
-  }
-
-  @if $enable-circles-icon-classes {
-    @each $name, $value in $circle-icons {
-      @if $enable-default-icon-tokens and $enable-circles-icon-tokens {
-        .ico-#{$name} {
-          --svg: var(--ico-#{$name});
-        }
-      }
-      @else {
-        .ico-#{$name} {
-          --svg: #{$value};
-        }
-      }
-    }
-  }
-
-  @if $enable-social-icon-classes {
-    @each $name, $value in $social-icons {
-      @if $enable-default-icon-tokens and $enable-social-icon-tokens {
-        .ico-#{$name} {
-          --svg: var(--ico-#{$name});
-        }
-      }
-      @else {
-        .ico-#{$name} {
-          --svg: #{$value};
-        }
-      }
-    }
-  }
-
-  @if $enable-developer-icon-classes {
-    @each $name, $value in $developer-icons {
-      @if $enable-default-icon-tokens and $enable-developer-icon-tokens {
-        .ico-#{$name} {
-          --svg: var(--ico-#{$name});
-        }
-      }
-      @else {
-        .ico-#{$name} {
-          --svg: #{$value};
-        }
+    @else {
+      .#{$icon-prefix}-#{$name} {
+        --svg: #{$value};
       }
     }
   }
@@ -189,7 +139,7 @@
 // Icon color utilities
 // ----------------------------------------------------------
 @each $name, $value in $icon-colors {
-  .ico-#{$name} {
-    --ico: #{$value};
+  .#{$icon-prefix}-#{$name} {
+    --#{$icon-prefix}: #{$value};
   }
 }
