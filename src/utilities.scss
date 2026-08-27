@@ -1,12 +1,12 @@
 // ----------------------------------------------------------
-// Icon utilities
+// Utilities
 // ----------------------------------------------------------
 @use "config" as *;
 
 @if $enable-default-icon-classes or $enable-custom-icon-classes {
   @if $enable-default-icon-tokens or $enable-custom-icon-tokens {}
   @else {
-    @include license;
+    /*! ico.css v#{$version} - Copyright (c) 2026 Phil Brown - MIT license (https://github.com/pmbrown/ico/blob/main/LICENSE) */
   }
 }
 
