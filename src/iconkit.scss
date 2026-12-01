@@ -1,17 +1,51 @@
 // ----------------------------------------------------------
-// Utilities
+// Iconkit
 // ----------------------------------------------------------
+@forward "config";
 @use "config" as *;
 
-@if $enable-default-icon-classes or $enable-custom-icon-classes {
-  @if $enable-default-icon-tokens or $enable-custom-icon-tokens {}
-  @else {
-    /*! ico.css v#{$version} - Copyright (c) 2026 Phil Brown - MIT license (https://github.com/pmbrown/ico/blob/main/LICENSE) */
+/*! Iconkit v#{$version} - Copyright (c) 2026 Phil Brown - MIT license (https://github.com/pmbrown/ico/blob/main/LICENSE) */
+
+:root, :host {
+  @if $enable-icon-tokens {
+    @each $name, $value in $default-icons {
+      --#{$icon-prefix}-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $caret-icons {
+      --#{$icon-prefix}-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $box-icons {
+      --#{$icon-prefix}-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $circle-icons {
+      --#{$icon-prefix}-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $brand-icons {
+      --#{$icon-prefix}-#{$name}: #{$value};
+    }
+  }
+
+  @if $enable-custom-icon-tokens {
+    @each $name, $value in $custom-icons {
+      --#{$icon-prefix}-#{$name}: #{$value};
+    }
   }
 }
 
+// ----------------------------------------------------------
+// Icon utilities
+// ----------------------------------------------------------
 :is(.#{$icon-prefix}, .#{$icon-prefix}-b, .#{$icon-prefix}-block, .#{$icon-prefix}-block-center):before, .#{$icon-prefix}-a:after {
   @include icon-mask;
+}
+
+.#{$icon-prefix}-active:is(:hover, :focus):before,
+.#{$icon-prefix}-active:is(:hover, :focus):after {
+  --#{$icon-prefix}: var(--#{$icon-prefix}-active, CurrentColor);
 }
 
 %icon-mask {
@@ -39,6 +73,73 @@
 // ----------------------------------------------------------
 // Icon classes
 // ----------------------------------------------------------
+@if $enable-icon-classes {
+  @each $name, $value in $default-icons {
+    @if $enable-icon-tokens {
+      .#{$icon-prefix}-#{$name} {
+        --svg: var(--#{$icon-prefix}-#{$name});
+      }
+    }
+    @else {
+      .#{$icon-prefix}-#{$name} {
+        --svg: #{$value};
+      }
+    }
+  }
+
+  @each $name, $value in $caret-icons {
+    @if $enable-icon-tokens {
+      .#{$icon-prefix}-#{$name} {
+        --svg: var(--#{$icon-prefix}-#{$name});
+      }
+    }
+    @else {
+      .#{$icon-prefix}-#{$name} {
+        --svg: #{$value};
+      }
+    }
+  }
+
+  @each $name, $value in $box-icons {
+    @if $enable-icon-tokens {
+      .#{$icon-prefix}-#{$name} {
+        --svg: var(--#{$icon-prefix}-#{$name});
+      }
+    }
+    @else {
+      .#{$icon-prefix}-#{$name} {
+        --svg: #{$value};
+      }
+    }
+  }
+
+  @each $name, $value in $circle-icons {
+    @if $enable-icon-tokens {
+      .#{$icon-prefix}-#{$name} {
+        --svg: var(--#{$icon-prefix}-#{$name});
+      }
+    }
+    @else {
+      .#{$icon-prefix}-#{$name} {
+        --svg: #{$value};
+      }
+    }
+  }
+
+  @each $name, $value in $brand-icons {
+    @if $enable-icon-tokens {
+      .#{$icon-prefix}-#{$name} {
+        --svg: var(--#{$icon-prefix}-#{$name});
+      }
+    }
+    @else {
+      .#{$icon-prefix}-#{$name} {
+        --svg: #{$value};
+      }
+    }
+  }
+}
+
 @if $enable-custom-icon-classes {
   @each $name, $value in $custom-icons {
     @if $enable-custom-icon-tokens {
@@ -54,89 +155,8 @@
   }
 }
 
-@if $enable-default-icon-classes {
-
-  @each $name, $value in $standard-icons {
-    @if $enable-default-icon-tokens {
-      .#{$icon-prefix}-#{$name} {
-        --svg: var(--#{$icon-prefix}-#{$name});
-      }
-    }
-    @else {
-      .#{$icon-prefix}-#{$name} {
-        --svg: #{$value};
-      }
-    }
-  }
-  
-  @each $name, $value in $scheme-icons {
-    @if $enable-default-icon-tokens {
-      .#{$icon-prefix}-#{$name} {
-        --svg: var(--#{$icon-prefix}-#{$name});
-      }
-    }
-    @else {
-      .#{$icon-prefix}-#{$name} {
-        --svg: #{$value};
-      }
-    }
-  }
-
-  @each $name, $value in $caret-icons {
-    @if $enable-default-icon-tokens {
-      .#{$icon-prefix}-#{$name} {
-        --svg: var(--#{$icon-prefix}-#{$name});
-      }
-    }
-    @else {
-      .#{$icon-prefix}-#{$name} {
-        --svg: #{$value};
-      }
-    }
-  }
-
-  @each $name, $value in $box-icons {
-    @if $enable-default-icon-tokens {
-      .#{$icon-prefix}-#{$name} {
-        --svg: var(--#{$icon-prefix}-#{$name});
-      }
-    }
-    @else {
-      .#{$icon-prefix}-#{$name} {
-        --svg: #{$value};
-      }
-    }
-  }
-
-  @each $name, $value in $circle-icons {
-    @if $enable-default-icon-tokens {
-      .#{$icon-prefix}-#{$name} {
-        --svg: var(--#{$icon-prefix}-#{$name});
-      }
-    }
-    @else {
-      .#{$icon-prefix}-#{$name} {
-        --svg: #{$value};
-      }
-    }
-  }
-
-  @each $name, $value in $brand-icons {
-    @if $enable-default-icon-tokens {
-      .#{$icon-prefix}-#{$name} {
-        --svg: var(--#{$icon-prefix}-#{$name});
-      }
-    }
-    @else {
-      .#{$icon-prefix}-#{$name} {
-        --svg: #{$value};
-      }
-    }
-  }
-}
-
 // ----------------------------------------------------------
-// Icon color utilities
+// Icon colors - values from $icon-colors: () map
 // ----------------------------------------------------------
 @each $name, $value in $icon-colors {
   .#{$icon-prefix}-#{$name} {
